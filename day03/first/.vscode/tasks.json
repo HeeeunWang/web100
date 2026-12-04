@@ -1,0 +1,59 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "shell": {
+      "executable": "cmd.exe",
+      "args": [
+        "/d",
+        "/c"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "label": "Tomcat 시작",
+      "type": "shell",
+      "command": "tomcat.cmd",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": {
+        "owner": "tomcat",
+        "pattern": {
+          "regexp": "^__never__$"
+        },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Server version|서버 버전",
+          "endsPattern": "Server startup in|서버가 \\[?\\d+"
+        }
+      }
+    },
+    {
+      "label": "배포",
+      "detail": "mvn package + WAR를 Tomcat webapps에 복사 (deploy.cmd)",
+      "type": "shell",
+      "command": "deploy.cmd",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "브라우저로 열기",
+      "detail": "http://localhost:8080/first/",
+      "type": "shell",
+      "command": "start \"\" http://localhost:8080/first/",
+      "problemMatcher": []
+    },
+    {
+      "label": "Tomcat 중지",
+      "type": "shell",
+      "command": "tomcat.cmd stop",
+      "problemMatcher": []
+    }
+  ]
+}

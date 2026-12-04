@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>인사말 폼</title>
+</head>
+<body>
+  <h1>인사말 폼</h1>
+  <form action="greet" method="get">
+    <p>이름 (GET) <input type="text" name="name" value="김철수"></p>
+    <p><button type="submit">GET으로 보내기</button></p>
+  </form>
+  <form action="greet" method="post">
+    <p>이름 (POST) <input type="text" name="name" value="이영희"></p>
+    <p><button type="submit">POST로 보내기</button></p>
+  </form>
+  <p><a href="./">처음으로</a></p>
+</body>
+</html>
