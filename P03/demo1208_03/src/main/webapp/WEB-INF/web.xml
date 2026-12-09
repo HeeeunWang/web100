@@ -1,0 +1,45 @@
+<!DOCTYPE web-app PUBLIC
+ "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+ "http://java.sun.com/dtd/web-app_2_3.dtd" >
+
+<web-app>
+  <display-name>Archetype Created Web Application - Filter 연습</display-name>
+
+  <filter>
+    <filter-name>encoding</filter-name>
+    <filter-class>EncodingFilter</filter-class>
+    <init-param>
+      <param-name>encoding</param-name>
+      <param-value>UTF-8</param-value>
+    </init-param>
+  </filter>
+  <filter>
+    <filter-name>log</filter-name>
+    <filter-class>LogFilter</filter-class>
+  </filter>
+  <filter>
+    <filter-name>first</filter-name>
+    <filter-class>FirstFilter</filter-class>
+  </filter>
+  <filter>
+    <filter-name>second</filter-name>
+    <filter-class>SecondFilter</filter-class>
+  </filter>
+
+  <filter-mapping>
+    <filter-name>encoding</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>log</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>first</filter-name>
+    <url-pattern>/chain/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>second</filter-name>
+    <url-pattern>/chain/*</url-pattern>
+  </filter-mapping>
+</web-app>

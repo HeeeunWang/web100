@@ -58,6 +58,7 @@ public class JoinForm {
         if(!agree){
             errors.put("agree", "약관에 동의해야 가입할 수 있습니다.");
         }
+        return errors;
     }
 
     private static String trim(String s) {

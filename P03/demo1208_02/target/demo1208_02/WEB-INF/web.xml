@@ -1,0 +1,25 @@
+<!DOCTYPE web-app PUBLIC
+ "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+ "http://java.sun.com/dtd/web-app_2_3.dtd" >
+
+<web-app>
+  <display-name>Archetype Created Web Application - 응답 흐름과 스코프</display-name>
+
+  <context-param>
+    <param-name>siteName</param-name>
+    <param-value>WEB100 쑈핑</param-value>
+  </context-param>
+
+  <servlet>
+    <servlet-name>config</servlet-name>
+    <servlet-class>ConfigServlet</servlet-class>
+    <init-param>
+      <param-name>greeting</param-name>
+      <param-value>어서 오세요!</param-value>
+    </init-param>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>config</servlet-name>
+    <url-pattern>/config</url-pattern>
+  </servlet-mapping>
+</web-app>

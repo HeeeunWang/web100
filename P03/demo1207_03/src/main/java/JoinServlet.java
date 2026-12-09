@@ -10,17 +10,17 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet ("/join")
 public class JoinServlet extends HttpServlet{
     // 상수
-    private static final Stringp[][] HOBBIES = {{"game", "게임"}, {"book", "독서"}, {"music", "음악"}, {"sport", "운동"}};
+    private static final String[][] HOBBIES = {{"game", "게임"}, {"book", "독서"}, {"music", "음악"}, {"sport", "운동"}};
 
     @Override 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException{
-        render()
+        render(response, new JoinForm(), Map.of());
     }
 
     @Override 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException{
         request.setCharacterEncoding("ETF-8");
-        JoinForm form = JoinForm.form(request);
+        JoinForm form = JoinForm.from(request);
         Map<String, String> errors = form.validate();
         if(!errors.isEmpty()){
             render(response, form, errors);
@@ -53,11 +53,25 @@ public class JoinServlet extends HttpServlet{
         field(out, "name", "이름", "text", f.getName(), errors);
         field(out, "age", "나이(선택)", "text", f.getAge(), errors);
         field(out, "email", "이메일", "text", f.getEmail(), errors);
+        StringBuilder hb = new StringBuilder("<p><label>취미</label>");
+        for (String[] h : HOBBIES) {
+            String checked = f.getHobbies().contains(h[0]) ? " checked" : "";
+            hb.append("<input type=\"checkbox\" name=\"hobby\" value=\"").append(h[0]).append("\"").append(checked).append(">").append(h[1]).append(" ");
+        }
+        out.println(hb.append("</p>"));
+        out.println("<p><input type=\"checkbox\" name=\"agree\" value=\"yes\"" + (f.isAgree() ? " checked" : "") + "> 약관에 동의합니다 " + err(errors, "agree") + "</p>");
+        out.println("<p><button type=\"submit\">가입</button></p>");
+        out.println("</form></body></html>");
     }
 
     private void field(PrintWriter out, String name, String label, String type, String value, Map<String, String> errors){
         out.println("<p><label for=\"" + name + "\">" + label + "</label>"
         + "<input type=\"" + type + "\" id=\"" + name + "\" name=\"" + name + "\" value=\"" + Html.escape(value) + "\"> " + err(errors, name) + "</p>");
+    }
+
+    private String err(Map<String, String> errors, String name){
+        String msg = errors.get(name);
+        return msg == null ? "" : "<span class=\"err\">" + Html.escape(msg) + "</span>";
     }
     
 }
