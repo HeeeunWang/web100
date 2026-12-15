@@ -39,4 +39,5 @@
     </c:otherwise>
 </c:choose>
 <a href="<c:url value='/books/new'/>">신규도서 등록하기</a>
+<a href="<c:url value='/books/new-cover'/>">신규도서 등록하기 + 커버</a>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"></jsp:include>

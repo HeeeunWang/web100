@@ -1,6 +1,8 @@
 servlet\BookCreateServlet.class
 books\BookStore.class
-servlet\AppListener.class
+servlet\BookCoverCreateServlet.class
 servlet\BookDetailServlet.class
 books\Book.class
+servlet\AppListener.class
+servlet\BookImageServlet.class
 servlet\BookListServlet.class

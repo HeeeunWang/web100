@@ -26,7 +26,7 @@ public class BookCreateServlet extends HttpServlet{
         String createPrice = request.getParameter("createPrice");
         Integer createIntPrice = null;
         String createDescription = request.getParameter("createDescription");
-
+        
         if(createTitle == null || createTitle.isBlank() || createAuthor == null || createAuthor.isBlank()){
             request.setAttribute("errMsg", "도서명과 저자를 입력해주세요");
             // request에 createTitle createAuthor createPublisher createPrice createDescription를 다시 담아야하는지?

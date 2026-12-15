@@ -9,6 +9,9 @@
 <c:if test="${empty book}">
     <p style="color:red">미등록 도서번호(id: <%= request.getAttribute("id") %>) 입니다.</p>
 </c:if>
+<c:if test="${not empty book.savedFilename}">
+    <img src="<c:url value='/books/image'/>?name=${book.savedFilename}" width="160" alt="도서표지">
+</c:if>
 <table>
     <tr><th>도서번호</th><td class="table-descr">${book.bookId}</td></tr>
     <tr><th>도서명</th><td class="table-descr">${book.title}</td></tr>

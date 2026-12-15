@@ -27,3 +27,9 @@ price 입력이 잘못됐을 때 초기화하고싶음
 > setAttribute로 ""을 넘기고 getAttribute를 받아서 if문으로 검사 하는 방식으로 함
 -> null 이면 attribute가 안넘어온거라 기존값으로 대체 getParameter
 -> notnull(""도 notnull) 이면 attribute 사용
+
+기타 오류잡기 및 커퍼 이미지 저장 순서 정리
+> 저장->add하는편이 저장이 안됐을시 생기는 문제 처리에 용이(add가 안되니까)
+
+Files.copy(inputstream, Path)
+> 경로 설정방법(Path 타입으로 넣어야함)

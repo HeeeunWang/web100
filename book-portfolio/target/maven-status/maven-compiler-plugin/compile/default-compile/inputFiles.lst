@@ -1,5 +1,7 @@
 c:\web100\book-portfolio\src\main\java\servlet\AppListener.java
 c:\web100\book-portfolio\src\main\java\servlet\BookListServlet.java
+c:\web100\book-portfolio\src\main\java\servlet\BookImageServlet.java
+c:\web100\book-portfolio\src\main\java\servlet\BookCoverCreateServlet.java
 c:\web100\book-portfolio\src\main\java\servlet\BookCreateServlet.java
 c:\web100\book-portfolio\src\main\java\servlet\BookDetailServlet.java
 c:\web100\book-portfolio\src\main\java\books\Book.java
