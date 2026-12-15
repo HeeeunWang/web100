@@ -1,0 +1,15 @@
+booklist.jsp
+
+forEach 사용법
+var: 꺼내온 개별 데이터를 지칭할 명칭 
+items: 반복가능한 데이터가 들어와야함 (list, array, map, collection 등..) 
+
+<%
+	<List>Book bookStore = request.getAttribute("bookStore");
+%>
+로 가져와도 bookStore를 items로 쓸 수 없는 이유
+: EL은 지역변수를 자동으로 참조하지 않고, jsp의 page, request, session, application에서 찾는 속성을 참조하기에 request의 bookStore 즉 bookStore객체로 들어가서 쓸 수 없음
+-> bookStore.list()로 넣으면 됨!
+
+localdatetime을 문자열 변환하기
+> {LocalDateTime}.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss));
