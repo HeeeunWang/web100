@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+<%
+    String siteName = "WEB100 쇼핑";
+%>
+<header>
+    <b><%= siteName %></b> | <a href="<%= request.getContextPath() %>/products">상품</a>
+</header>
+<hr>
