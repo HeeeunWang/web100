@@ -8,13 +8,13 @@ public class Book {
     private String title;
     private String author;
     private String publisher;
-    private int price;
+    private Integer price;
     private String description;
     private String originFilename;
     private String savedFilename;
     private LocalDateTime createdAt;
 
-    public Book(int bookId, String title, String author, String publisher, int price, 
+    public Book(int bookId, String title, String author, String publisher, Integer price, 
         String description, String originFilename, String savedFilename, LocalDateTime createdAt){
             this.bookId = bookId;
             this.title = title;
@@ -56,10 +56,10 @@ public class Book {
         this.publisher = publisher;
     }
     // price getter & setter
-    public int getPrice() {
+    public Integer getPrice() {
         return price;
     }
-    public void setPrice(int price) {
+    public void setPrice(Integer price) {
         this.price = price;
     }
     // description getter & setter

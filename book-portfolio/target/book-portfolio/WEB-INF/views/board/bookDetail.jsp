@@ -10,13 +10,13 @@
     <p style="color:red">미등록 도서번호(id: <%= request.getAttribute("id") %>) 입니다.</p>
 </c:if>
 <table>
-    <tr><td>도서번호</td><td>${book.bookId}</td></tr>
-    <tr><td>도서명</td><td>${book.title}</td></tr>
-    <tr><td>저자</td><td>${book.author}</td></tr>
-    <tr><td>출판사</td><td>${book.publisher}</td></tr>
-    <tr><td>가격</td><td><fmt:formatNumber value="${book.price}" pattern="#,##0"/></td></tr>
-    <tr><td>설명</td><td>${book.description}</td></tr>
-    <tr><td>등록일</td><td>${book.stringCreatedAt}</td></tr>
+    <tr><th>도서번호</th><td class="table-descr">${book.bookId}</td></tr>
+    <tr><th>도서명</th><td class="table-descr">${book.title}</td></tr>
+    <tr><th>저자</th><td class="table-descr">${book.author}</td></tr>
+    <tr><th>출판사</th><td class="table-descr">${book.publisher}</td></tr>
+    <tr><th>가격</th><td class="table-descr"><fmt:formatNumber value="${book.price}" pattern="#,##0"/></td></tr>
+    <tr><th>설명</th><td class="table-descr">${book.description}</td></tr>
+    <tr><th>등록일</th><td class="table-descr">${book.stringCreatedAt}</td></tr>
 </table>
 <a href="<c:url value='/books'/>">목록으로 돌아가기</a>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"></jsp:include>

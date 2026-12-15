@@ -13,3 +13,17 @@ items: 반복가능한 데이터가 들어와야함 (list, array, map, collectio
 
 localdatetime을 문자열 변환하기
 > {LocalDateTime}.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss));
+
+request의 한글 인코딩 처리
+> get방식에서는 처리 안해도 괜찮은지
+-> GET 요청의 쿼리 문자열 인코딩은 Servlet 컨테이너(Tomcat)의 URI 디코딩 설정에 영향을 받음
+-> Tomcat 11에서는 기본 URI 인코딩이 UTF-8이므로 일반적으로 별도 설정 없이 한글을 처리할 수 있음
+> POST는 일반적으로 요청 본문(Request Body)에 데이터를 담아서 전송 > 반드시 getParameter()보다 먼저 인코딩을 설정해야 함
+
+경고창 예쁘게하려고.. css좀 달라고함
+
+price 입력이 잘못됐을 때 초기화하고싶음
+**getparameter로 가져오는 값은 변경할수가 없음(지금은)
+> setAttribute로 ""을 넘기고 getAttribute를 받아서 if문으로 검사 하는 방식으로 함
+-> null 이면 attribute가 안넘어온거라 기존값으로 대체 getParameter
+-> notnull(""도 notnull) 이면 attribute 사용

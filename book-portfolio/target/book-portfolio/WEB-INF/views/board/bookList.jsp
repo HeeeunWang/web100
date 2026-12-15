@@ -12,6 +12,12 @@
         <p>등록된 도서 목록이 없습니다.</p>
     </c:when>
     <c:otherwise>
+        <c:if test="${not empty sessionScope.successMsg}">
+            <script>
+                alert("${sessionScope.successMsg}");
+            </script>
+            <c:remove var="successMsg" scope="session"/>
+        </c:if>
         <c:if test="${not empty sessionScope.errMsg}">
             <script>
                 alert("${sessionScope.errMsg}");
@@ -22,7 +28,7 @@
             <tr><th>도서번호</th><th>도서명</th><th>저자</th><th>출판사</th><th>가격</th></tr>
             <c:forEach var="book" items="${bookStore.list()}">
                 <tr>
-                    <td>${book.bookId}</td>
+                    <td class="table-bookId">${book.bookId}</td>
                     <td><a href="<c:url value='/books/detail?id=${book.bookId}'/>">${book.title}</a></td>
                     <td>${book.author}</td>
                     <td>${book.publisher}</td>
@@ -32,4 +38,5 @@
         </table>
     </c:otherwise>
 </c:choose>
+<a href="<c:url value='/books/new'/>">신규도서 등록하기</a>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"></jsp:include>

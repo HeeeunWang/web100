@@ -1,3 +1,4 @@
+servlet\BookCreateServlet.class
 books\BookStore.class
 servlet\AppListener.class
 servlet\BookDetailServlet.class
